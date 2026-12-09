@@ -6,7 +6,10 @@ The rows were measured against shacl-wasm-node 0.2.0 when this course was
 written, re-measured against 0.3.4 and 0.3.8, and again against
 semops-wasm-node 0.31.0: SemOps System's build, which the Turtle Editor Viewer
 ships from its 2.5.0. 0.3.8 moved no row. 0.31.0 moved one: a computed ?value
-now reaches the report (s35). Where a row changed, its note says what the
+now reaches the report (s35). 0.34.0, which the editor ships from its 2.5.2,
+moved none: every lesson's result rows are identical to 0.31.0's, and the rows
+no lesson exercises gave the same answer on both when probed (all but SHACL-JS
+and the compact syntax, which there is nothing to probe in). Where a row changed, its note says what the
 earlier build did: an upgrade that moves a feature from one column to another
 is the reason to re-test one. `status` is one of:
 
