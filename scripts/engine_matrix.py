@@ -9,7 +9,9 @@ ships from its 2.5.0. 0.3.8 moved no row. 0.31.0 moved one: a computed ?value
 now reaches the report (s35). 0.34.0, which the editor ships from its 2.5.2,
 moved none: every lesson's result rows are identical to 0.31.0's, and the rows
 no lesson exercises gave the same answer on both when probed (all but SHACL-JS
-and the compact syntax, which there is nothing to probe in). Where a row changed, its note says what the
+and the compact syntax, which there is nothing to probe in). 0.35.0, which the
+editor ships from its 2.7.0, moved none either: its changes are to GeoSPARQL,
+and every lesson's result rows are identical to 0.34.0's. Where a row changed, its note says what the
 earlier build did: an upgrade that moves a feature from one column to another
 is the reason to re-test one. `status` is one of:
 
