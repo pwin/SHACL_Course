@@ -13,7 +13,9 @@ and the compact syntax, which there is nothing to probe in). 0.35.0, which the
 editor ships from its 2.7.0, moved none either: its changes are to GeoSPARQL,
 and every lesson's result rows are identical to 0.34.0's. 0.37.0, which the
 editor ships from its 2.10.0, moved none either (0.36.0, its 2.9.0, was not
-measured here): every lesson's result rows are identical to 0.35.0's. Where a row changed, its note says what the
+measured here): every lesson's result rows are identical to 0.35.0's. 0.37.2,
+which it ships from 2.11.1, moved none either: its changes are a FROM fix and a
+quality check, and every lesson's result rows are identical to 0.37.0's. Where a row changed, its note says what the
 earlier build did: an upgrade that moves a feature from one column to another
 is the reason to re-test one. `status` is one of:
 
