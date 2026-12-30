@@ -9,7 +9,6 @@
     "validate": "node validate.mjs"
   },
   "dependencies": {
-    "n3": "^2.7.12",
     "semops-wasm-node": "^0.37.2"
   }
 }

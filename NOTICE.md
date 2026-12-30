@@ -56,12 +56,11 @@ documentation and examples.
 ## Tools used, and not redistributed
 
 Nothing under `scripts/` bundles a third-party package. `npm install --prefix
-scripts` fetches two from the npm registry, under their own licences:
+scripts` fetches one from the npm registry, under its own licences:
 
 | Package | What for | Licence |
 |---|---|---|
-| [`semops-wasm-node`](https://www.npmjs.com/package/semops-wasm-node) | the SHACL engine, from [SemOps System](https://github.com/pwin/SemopsSystem): the same WebAssembly build the Turtle Editor Viewer runs | MIT or Apache-2.0 |
-| [`n3`](https://www.npmjs.com/package/n3) | parsing the Turtle before it reaches the engine, as the editor does | MIT |
+| [`semops-wasm-node`](https://www.npmjs.com/package/semops-wasm-node) | the Turtle parser and the SHACL engine, from [SemOps System](https://github.com/pwin/SemopsSystem): the same WebAssembly build the Turtle Editor Viewer runs | MIT or Apache-2.0 |
 
 `scripts/compare_pyshacl.py` uses [pySHACL](https://github.com/RDFLib/pySHACL)
 and [rdflib](https://github.com/RDFLib/rdflib) if they are installed (Apache-2.0
