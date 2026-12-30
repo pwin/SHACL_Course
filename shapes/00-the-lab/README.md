@@ -79,7 +79,7 @@ Open [s01](../01-first-shapes/s01-every-bookshop-has-a-name.ttl)'s LOAD IT link,
 The same engine runs outside the browser, on the same files:
 
 ```powershell
-npm install --prefix scripts                       # once: semops-wasm-node and n3
+npm install --prefix scripts                       # once: semops-wasm-node
 node scripts/validate.mjs --data data/bookshop-trail-faulty.ttl `
                           --shapes shapes/01-first-shapes/s02-reading-a-violation.ttl
 node scripts/validate.mjs --data data/bookshop-trail-1.1.ttl `

@@ -226,7 +226,7 @@ only way it can: a shape at Info severity that reports each inferred triple.
 ### Running it yourself
 
 ```powershell
-npm install --prefix scripts          # once: semops-wasm-node and n3
+npm install --prefix scripts          # once: semops-wasm-node
 node scripts/validate.mjs --data data/bookshop-trail-faulty.ttl `
                           --shapes shapes/01-first-shapes/s02-reading-a-violation.ttl
 node scripts/validate.mjs --data data/bookshop-trail-1.1.ttl `

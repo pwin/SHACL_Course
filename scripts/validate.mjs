@@ -24,8 +24,8 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { basename } from 'node:path'
 
 const require = createRequire(import.meta.url)
-const { Validator } = require('semops-wasm-node')
-const { DataFactory, Parser, Writer } = require('n3')
+// One package for everything: semops-wasm-node parses, writes and validates.
+const { Validator, parse, serialize } = require('semops-wasm-node')
 
 const SH = 'http://www.w3.org/ns/shacl#'
 const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'
@@ -73,20 +73,20 @@ function parseArgs(argv) {
 
 // ---------------------------------------------------------------- parsing
 
-function parseTurtle(text) {
-  let anonymous = 0
-  const factory = { ...DataFactory, blankNode: (name) => DataFactory.blankNode(name || `anon-${anonymous++}`) }
-  const parser = new Parser({ baseIRI: BASE, blankNodePrefix: '', factory })
-  return parser.parse(text)
+// The parser keeps the document's own blank node labels. It reports every
+// syntax error rather than stopping at the first; a file with any is refused,
+// with the first, whose message says where it is.
+function parseTurtle(text, name) {
+  const { quads, errors } = parse(text, 'turtle', BASE)
+  if (errors.length) throw new Error(`${name}: ${errors[0].message}`)
+  return quads
 }
 
 function toNTriples(quads) {
-  const writer = new Writer({ format: 'N-Triples' })
-  writer.addQuads(quads)
-  let out = ''
-  writer.end((error, result) => { if (error) throw error; out = result })
-  return out
+  return serialize(quads, 'ntriples', null)
 }
+
+const namedNode = (value) => ({ termType: 'NamedNode', value })
 
 // ---------------------------------------------------------------- paths
 
@@ -146,8 +146,8 @@ function prepareShapes(quads) {
     if (pathOf.has(blank)) pathByShape.set(iri, pathOf.get(blank))
   }
   for (const [node, expr] of pathOf) if (!skolem.has(node)) pathByShape.set('_:' + node, expr)
-  const rename = (t) => (t.termType === 'BlankNode' && skolem.has(t.value) ? DataFactory.namedNode(skolem.get(t.value)) : t)
-  const renamed = quads.map(q => DataFactory.quad(rename(q.subject), q.predicate, rename(q.object), q.graph))
+  const rename = (t) => (t.termType === 'BlankNode' && skolem.has(t.value) ? namedNode(skolem.get(t.value)) : t)
+  const renamed = quads.map(q => ({ subject: rename(q.subject), predicate: q.predicate, object: rename(q.object), graph: q.graph }))
   return { text: toNTriples(renamed), labelByShape, pathByShape }
 }
 
@@ -169,8 +169,8 @@ function defaultMessage(component) {
 const RANK = { Violation: 0, Warning: 1, Info: 2 }
 
 function validate(dataText, shapesText, inference) {
-  const shapes = prepareShapes(parseTurtle(shapesText))
-  const data = toNTriples(parseTurtle(dataText))
+  const shapes = prepareShapes(parseTurtle(shapesText, 'the shapes'))
+  const data = toNTriples(parseTurtle(dataText, 'the data'))
   const validator = Validator.fromTurtle(shapes.text, BASE)
   try {
     const report = validator.validateTurtle(data, BASE, inference)
@@ -233,7 +233,13 @@ function main() {
     console.error('usage: node scripts/validate.mjs --data <file> --shapes <file> [--inference none|rdfs|rules|rules-iterated] [--format human|json|turtle]')
     process.exit(2)
   }
-  const out = validate(readFileSync(args.data, 'utf8'), readFileSync(args.shapes, 'utf8'), args.inference)
+  let out
+  try {
+    out = validate(readFileSync(args.data, 'utf8'), readFileSync(args.shapes, 'utf8'), args.inference)
+  } catch (e) {
+    console.error(`validate.mjs: ${e && e.message ? e.message : e}`)
+    process.exit(2)
+  }
   if (args.format === 'turtle') process.stdout.write(out.turtle)
   else if (args.format === 'json') { delete out.turtle; process.stdout.write(JSON.stringify(out, null, 1)) }
   else console.log(human(out, basename(args.data), basename(args.shapes)))
